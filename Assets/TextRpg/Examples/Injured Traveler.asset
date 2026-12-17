@@ -12,17 +12,67 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 177caed532934ace8c3531bda9259b30, type: 3}
   m_Name: Injured Traveler
   m_EditorClassIdentifier: 
-  title: "다친 여행자"
-  narrative: "여행자가 상처를 움켜쥐고 도움을 청한다. 상태를 살피거나 안전한 길을 안내할 수 있다. 가방의 붕대나 약초로 직접 치료를 시도할 수도 있다."
+  persistentId: f7abea891d5c46da9304928e0d0c18d5
+  title: "\uB2E4\uCE5C \uC5EC\uD589\uC790"
+  illustrationBackground: {fileID: 21300000, guid: ed428f9c95b0f2e43973b8b72ef33e7d, type: 3}
+  illustrationObject: {fileID: 21300000, guid: 0f2c8087b68978d44ae3d1c6660d2e2b, type: 3}
+  illustrationObjectX: 0.62
+  illustrationObjectY: 0.43
+  illustrationObjectSize: 0.8
+  narrative: "\uC232\uAE38\uC774 \uC644\uB9CC\uD558\uAC8C \uAEBE\uC774\uB294 \uACF3\uC5D0\uC11C
+    \uAC00\uC05C \uC228\uC18C\uB9AC\uAC00 \uB4E4\uB824\uC628\uB2E4. \uAE38\uAC00\uC5D0
+    \uC8FC\uC800\uC549\uC740 \uC5EC\uD589\uC790\uAC00 \uD55C \uC190\uC73C\uB85C \uC0C1\uCC98\uB97C
+    \uC6C0\uCF1C\uC954 \uCC44 \uACE0\uAC1C\uB97C \uB4E0\uB2E4. \uC637\uC790\uB77D\uC740
+    \uD53C\uC5D0 \uC816\uC5C8\uACE0, \uBC14\uB85C \uC606\uC5D0\uB294 \uC785\uAD6C\uAC00
+    \uB290\uC2A8\uD558\uAC8C \uD480\uB9B0 \uB0A1\uC740 \uAC00\uBC29\uC774 \uB193\uC5EC
+    \uC788\uB2E4.\n\n\uC5EC\uD589\uC790\uB294 \uB2F9\uC2E0\uC744 \uBC1C\uACAC\uD558\uC790
+    \uB3C4\uC6C0\uC744 \uCCAD\uD55C\uB2E4. \uBAB8\uC744 \uC77C\uC73C\uD0A4\uB824
+    \uD558\uC9C0\uB9CC \uB2E4\uB9AC\uC5D0 \uD798\uC774 \uB4E4\uC5B4\uAC00\uC9C0 \uC54A\uB294\uC9C0
+    \uACE7 \uB2E4\uC2DC \uC549\uB294\uB2E4. \uB9D0\uC744 \uC774\uC5B4 \uAC00\uB294
+    \uB3D9\uC548\uC5D0\uB3C4 \uC190\uC740 \uC0C1\uCC98\uC5D0\uC11C \uB5A8\uC5B4\uC9C0\uC9C0
+    \uC54A\uB294\uB2E4. \uC11C\uB450\uB974\uB294 \uD638\uD761 \uB54C\uBB38\uC5D0
+    \uC124\uBA85\uC740 \uC911\uAC04\uC911\uAC04 \uB04A\uAE34\uB2E4.\n\n\uC0C1\uCC98
+    \uC8FC\uBCC0\uC5D0\uB294 \uAC80\uC740 \uD754\uC801\uC774 \uBC88\uC838 \uC788\uB2E4.
+    \uD759\uC774 \uBB3B\uC740 \uAC83\uC778\uC9C0, \uB2E4\uB978 \uC6D0\uC778\uC774
+    \uC788\uB294 \uAC83\uC778\uC9C0\uB294 \uC9C0\uAE08 \uAC70\uB9AC\uC5D0\uC11C\uB294
+    \uAD6C\uBCC4\uD558\uAE30 \uC5B4\uB835\uB2E4. \uC816\uC740 \uC637\uC790\uB77D
+    \uB54C\uBB38\uC5D0 \uC0C1\uCC98\uC758 \uAE4A\uC774\uB3C4 \uAC00\uB824\uC838 \uC788\uB2E4.
+    \uC190\uC744 \uB300\uAE30 \uC804\uC5D0 \uC0C1\uD0DC\uB97C \uB354 \uC0B4\uD3B4\uBCFC
+    \uD544\uC694\uAC00 \uC788\uC5B4 \uBCF4\uC778\uB2E4.\n\n\uC8FC\uBCC0 \uAE38\uC5D0\uB294
+    \uCD5C\uADFC \uC9C0\uB098\uAC04 \uB4EF\uD55C \uBC1C\uC790\uAD6D\uC774 \uB0A8\uC544
+    \uC788\uC9C0\uB9CC, \uB2E4\uB978 \uC0AC\uB78C\uC758 \uBAA8\uC2B5\uC774\uB098
+    \uB2E4\uAC00\uC624\uB294 \uC18C\uB9AC\uB294 \uC5C6\uB2E4. \uB098\uBB34 \uC0AC\uC774\uB85C
+    \uBCF4\uC774\uB294 \uAE38\uC740 \uAC78\uC5B4\uC628 \uBC29\uD5A5\uACFC \uC232
+    \uC548\uCABD\uC73C\uB85C \uC774\uC5B4\uC9C0\uB294 \uBC29\uD5A5\uC73C\uB85C \uAC08\uB77C\uC838
+    \uC788\uB2E4. \uC5EC\uD589\uC790\uB294 \uC5B4\uB290 \uCABD\uC73C\uB85C \uAC00\uC57C
+    \uC548\uC804\uD55C\uC9C0 \uBB3B\uB294\uB2E4.\n\n\uAC00\uBC29\uC744 \uC5F4\uBA74
+    \uAC00\uC9C0\uACE0 \uC788\uB294 \uBB3C\uAC74\uC744 \uD655\uC778\uD560 \uC218
+    \uC788\uB2E4. \uB2E4\uB9CC \uB208\uC55E\uC758 \uC0C1\uCC98\uC640 \uAC80\uC740
+    \uD754\uC801\uC774 \uAC19\uC740 \uBB38\uC81C\uC778\uC9C0, \uC11C\uB85C \uB2E4\uB978
+    \uBB38\uC81C\uC778\uC9C0\uB294 \uC544\uC9C1 \uBD84\uBA85\uD558\uC9C0 \uC54A\uB2E4.
+    \uBB34\uC5B8\uAC00\uB97C \uC0AC\uC6A9\uD558\uAE30\uB85C \uD588\uB2E4\uBA74 \uADF8
+    \uACB0\uACFC\uB294 \uC9C1\uC811 \uC2DC\uB3C4\uD55C \uB4A4 \uD655\uC778\uD558\uAC8C
+    \uB420 \uAC83\uC774\uB2E4.\n\n\uC5EC\uD589\uC790\uAC00 \uB9C8\uB978 \uC785\uC220\uC744
+    \uC6C0\uC9C1\uC774\uBA70 \uB2E4\uC2DC \uB2F9\uC2E0\uC744 \uBC14\uB77C\uBCF8\uB2E4.
+    \uBA3C\uC800 \uB9D0\uC744 \uAC78\uC5B4 \uC0C1\uCC98\uC758 \uC0C1\uD0DC\uB97C
+    \uC0B4\uD544 \uC218\uB3C4 \uC788\uACE0, \uC54C\uACE0 \uC788\uB294 \uC548\uC804\uD55C
+    \uAE38\uC744 \uC54C\uB824\uC900 \uB4A4 \uB5A0\uB0A0 \uC218\uB3C4 \uC788\uB2E4.
+    \uAD00\uCC30\uD55C \uAC83\uACFC \uAC00\uC9C0\uACE0 \uC788\uB294 \uBB3C\uAC74\uC744
+    \uBC14\uD0D5\uC73C\uB85C \uB2E4\uC74C \uD589\uB3D9\uC744 \uACB0\uC815\uD558\uC790."
   repeatable: 0
+  unsupportedItemNarrative: "\uC5EC\uD589\uC790\uAC00 \uC544\uD508 \uC228\uC744 \uC0BC\uD0A8\uB2E4.
+    \uC0C1\uCC98\uB97C \uC870\uAE08 \uC0B4\uD3B4\uBCF4\uC558\uC9C0\uB9CC \uCD9C\uD608\uACFC
+    \uAC80\uC740 \uD754\uC801\uC740 \uADF8\uB300\uB85C\uB2E4."
   choices:
-  - label: "말을 걸고 상처의 상태를 살핀다"
-    description: ""
+  - label: "\uB9D0\uC744 \uAC78\uACE0 \uC0C1\uCC98\uC758 \uC0C1\uD0DC\uB97C \uC0B4\uD540\uB2E4"
+    description: 
     useStatCheck: 1
     checkStat: 2
     minimumStat: 5
     success:
-      narrative: "증상을 알아보고 안전한 처치법을 알려 주었다. 지능 1 증가."
+      narrative: "\uC99D\uC0C1\uC744 \uC54C\uC544\uBCF4\uACE0 \uC548\uC804\uD55C
+        \uCC98\uCE58\uBC95\uC744 \uC54C\uB824 \uC8FC\uC5C8\uB2E4. \uC9C0\uB2A5 1
+        \uC99D\uAC00."
       healthChange: 0
       maxHealthChange: 0
       stats:
@@ -30,42 +80,60 @@ MonoBehaviour:
         amount: 1
       rewards: []
     failure:
-      narrative: "상처의 독기를 들이마셨다. 체력 4 감소."
+      narrative: "\uC0C1\uCC98\uC758 \uB3C5\uAE30\uB97C \uB4E4\uC774\uB9C8\uC168\uB2E4.
+        \uCCB4\uB825 4 \uAC10\uC18C."
       healthChange: -4
       maxHealthChange: 0
       stats: []
       rewards: []
-  - label: "안전한 길을 알려주고 떠난다"
-    description: ""
+  - label: "\uC548\uC804\uD55C \uAE38\uC744 \uC54C\uB824\uC8FC\uACE0 \uB5A0\uB09C\uB2E4"
+    description: 
     useStatCheck: 0
     checkStat: 0
     minimumStat: 5
     success:
-      narrative: "여행자는 고맙다며 고개를 끄덕였다."
+      narrative: "\uC5EC\uD589\uC790\uB294 \uACE0\uB9D9\uB2E4\uBA70 \uACE0\uAC1C\uB97C
+        \uB044\uB355\uC600\uB2E4."
       healthChange: 0
       maxHealthChange: 0
       stats: []
       rewards: []
     failure:
-      narrative: "행동을 마쳤다."
+      narrative: "\uD589\uB3D9\uC744 \uB9C8\uCCE4\uB2E4."
       healthChange: 0
       maxHealthChange: 0
       stats: []
       rewards: []
   itemInteractions:
-  - item: {fileID: 11400000, guid: 46349c2e4eb147778fcba8208f802d7b, type: 2}
+  - item: {fileID: 0}
+    requiredTag: Medicine
+    minimumLevel: 1
     amount: 1
     consume: 1
-    title: "붕대 아래의 검은 흔적"
-    narrative: "붕대로 출혈을 막았지만 상처에 검은 흔적이 보인다. 위험한 처치를 더 할지, 여기에서 마칠지 결정해야 한다."
+    title: "\uBA4E\uC5B4\uB4DC\uB294 \uCD9C\uD608"
+    narrative: "\uCD9C\uD608\uC740 \uC7A6\uC544\uB4E4\uC5C8\uC9C0\uB9CC \uC0C1\uCC98\uC5D0
+      \uAC80\uC740 \uD754\uC801\uC774 \uB0A8\uC544 \uC788\uB2E4. \uC704\uD5D8\uD55C
+      \uCC98\uCE58\uB97C \uB354 \uD560\uC9C0 \uC5EC\uAE30\uC5D0\uC11C \uB9C8\uCE60\uC9C0
+      \uACB0\uC815\uD574\uC57C \uD55C\uB2E4."
+    insufficientLevelNarrative: "\uC7A0\uC2DC \uC9C4\uC815\uB41C \uB4EF\uD588\uC9C0\uB9CC
+      \uD53C\uAC00 \uB2E4\uC2DC \uBC30\uC5B4 \uB098\uC628\uB2E4. \uC0C1\uCC98 \uAE4A\uC740
+      \uACF3\uC5D0\uB294 \uBCC0\uD654\uAC00 \uC5C6\uB2E4."
+    insufficientAmountNarrative: "\uBC18\uC751\uC774 \uC77C\uC5B4\uB09C \uBD80\uBD84\uC740
+      \uC791\uACE0 \uB0A8\uC740 \uACF3\uC740 \uADF8\uB300\uB85C\uB2E4. \uC2DC\uB3C4\uB97C
+      \uB9C8\uCE58\uACE0 \uC190\uC744 \uAC70\uB480\uB2E4."
+    alreadyUsedNarrative: "\uC55E\uC11C \uBC14\uAFBC \uC0C1\uD0DC\uB294 \uADF8\uB300\uB85C
+      \uC720\uC9C0\uB418\uACE0 \uC788\uB2E4. \uAC19\uC740 \uACF3\uC744 \uB2E4\uC2DC
+      \uC190\uB300\uB3C4 \uC0C8\uB85C\uC6B4 \uBCC0\uD654\uB294 \uC5C6\uB2E4."
     choices:
-    - label: "독의 원인까지 찾아 처치한다"
-      description: ""
+    - label: "\uB3C5\uC758 \uC6D0\uC778\uAE4C\uC9C0 \uCC3E\uC544 \uCC98\uCE58\uD55C\uB2E4"
+      description: 
       useStatCheck: 1
       checkStat: 2
       minimumStat: 7
       success:
-        narrative: "여행자를 완전히 치료했다! 최대 체력 5, 체력 10, 행운 1 증가. 약초 4개를 받았다."
+        narrative: "\uC5EC\uD589\uC790\uB97C \uC644\uC804\uD788 \uCE58\uB8CC\uD588\uB2E4!
+          \uCD5C\uB300 \uCCB4\uB825 5, \uCCB4\uB825 10, \uD589\uC6B4 1 \uC99D\uAC00.
+          \uC57D\uCD08 4\uAC1C\uB97C \uBC1B\uC558\uB2E4."
         healthChange: 10
         maxHealthChange: 5
         stats:
@@ -75,18 +143,21 @@ MonoBehaviour:
         - item: {fileID: 11400000, guid: dc748e004de34ff0b70adeafc15ebaf6, type: 2}
           amount: 4
       failure:
-        narrative: "독이 손에 번졌다! 체력 15를 잃었다."
+        narrative: "\uB3C5\uC774 \uC190\uC5D0 \uBC88\uC84C\uB2E4! \uCCB4\uB825 15\uB97C
+          \uC783\uC5C8\uB2E4."
         healthChange: -15
         maxHealthChange: 0
         stats: []
         rewards: []
-    - label: "출혈을 막은 것으로 치료를 마친다"
-      description: ""
+    - label: "\uCD9C\uD608\uC744 \uB9C9\uC740 \uAC83\uC73C\uB85C \uCE58\uB8CC\uB97C
+        \uB9C8\uCE5C\uB2E4"
+      description: 
       useStatCheck: 0
       checkStat: 0
       minimumStat: 5
       success:
-        narrative: "여행자가 약초 2개를 건넸다. 체력 5를 회복했다."
+        narrative: "\uC5EC\uD589\uC790\uAC00 \uC57D\uCD08 2\uAC1C\uB97C \uAC74\uB138\uB2E4.
+          \uCCB4\uB825 5\uB97C \uD68C\uBCF5\uD588\uB2E4."
         healthChange: 5
         maxHealthChange: 0
         stats: []
@@ -94,24 +165,38 @@ MonoBehaviour:
         - item: {fileID: 11400000, guid: dc748e004de34ff0b70adeafc15ebaf6, type: 2}
           amount: 2
       failure:
-        narrative: "행동을 마쳤다."
+        narrative: "\uD589\uB3D9\uC744 \uB9C8\uCCE4\uB2E4."
         healthChange: 0
         maxHealthChange: 0
         stats: []
         rewards: []
-  - item: {fileID: 11400000, guid: dc748e004de34ff0b70adeafc15ebaf6, type: 2}
+  - item: {fileID: 0}
+    requiredTag: Medicine
+    minimumLevel: 2
     amount: 1
     consume: 1
-    title: "약초를 이용한 해독"
-    narrative: "약초를 상처에 바르자 피부색이 변한다. 효과가 있을 수도, 부작용이 생길 수도 있다."
+    title: "\uBCC0\uD558\uAE30 \uC2DC\uC791\uD55C \uC0C1\uCC98"
+    narrative: "\uC0C1\uCC98 \uC8FC\uBCC0\uC758 \uD53C\uBD80\uC0C9\uC774 \uB2EC\uB77C\uC9C4\uB2E4.
+      \uD638\uC804\uC758 \uC2E0\uD638\uC77C \uC218\uB3C4 \uC788\uC9C0\uB9CC \uC5EC\uD589\uC790\uB294
+      \uC544\uC9C1 \uAD34\uB85C\uC6B4 \uD45C\uC815\uC774\uB2E4."
+    insufficientLevelNarrative: "\uC0C1\uCC98\uC758 \uC5F4\uC774 \uC7A0\uAE50 \uAC00\uB77C\uC549\uC558\uB2E4
+      \uB2E4\uC2DC \uC624\uB978\uB2E4. \uAC80\uC740 \uD754\uC801\uC740 \uC904\uC9C0
+      \uC54A\uC558\uB2E4."
+    insufficientAmountNarrative: "\uBC18\uC751\uC774 \uC77C\uC5B4\uB09C \uBD80\uBD84\uC740
+      \uC791\uACE0 \uB0A8\uC740 \uACF3\uC740 \uADF8\uB300\uB85C\uB2E4. \uC2DC\uB3C4\uB97C
+      \uB9C8\uCE58\uACE0 \uC190\uC744 \uAC70\uB480\uB2E4."
+    alreadyUsedNarrative: "\uC55E\uC11C \uBC14\uAFBC \uC0C1\uD0DC\uB294 \uADF8\uB300\uB85C
+      \uC720\uC9C0\uB418\uACE0 \uC788\uB2E4. \uAC19\uC740 \uACF3\uC744 \uB2E4\uC2DC
+      \uC190\uB300\uB3C4 \uC0C8\uB85C\uC6B4 \uBCC0\uD654\uB294 \uC5C6\uB2E4."
     choices:
-    - label: "해독 효과를 믿고 끝까지 치료한다"
-      description: ""
+    - label: "\uD574\uB3C5 \uD6A8\uACFC\uB97C \uBBFF\uACE0 \uB05D\uAE4C\uC9C0 \uCE58\uB8CC\uD55C\uB2E4"
+      description: 
       useStatCheck: 1
       checkStat: 3
       minimumStat: 7
       success:
-        narrative: "해독에 성공했다! 행운 2 증가, 붕대 4개 획득."
+        narrative: "\uD574\uB3C5\uC5D0 \uC131\uACF5\uD588\uB2E4! \uD589\uC6B4 2 \uC99D\uAC00,
+          \uBD95\uB300 4\uAC1C \uD68D\uB4DD."
         healthChange: 0
         maxHealthChange: 0
         stats:
@@ -121,18 +206,20 @@ MonoBehaviour:
         - item: {fileID: 11400000, guid: 46349c2e4eb147778fcba8208f802d7b, type: 2}
           amount: 4
       failure:
-        narrative: "약초와 독이 반응했다! 체력 22를 잃었다."
+        narrative: "\uC57D\uCD08\uC640 \uB3C5\uC774 \uBC18\uC751\uD588\uB2E4! \uCCB4\uB825
+          22\uB97C \uC783\uC5C8\uB2E4."
         healthChange: -22
         maxHealthChange: 0
         stats: []
         rewards: []
-    - label: "소량만 쓰고 경과를 지켜본다"
-      description: ""
+    - label: "\uC18C\uB7C9\uB9CC \uC4F0\uACE0 \uACBD\uACFC\uB97C \uC9C0\uCF1C\uBCF8\uB2E4"
+      description: 
       useStatCheck: 0
       checkStat: 0
       minimumStat: 5
       success:
-        narrative: "열이 조금 내렸다. 보답으로 붕대 1개를 받았다."
+        narrative: "\uC5F4\uC774 \uC870\uAE08 \uB0B4\uB838\uB2E4. \uBCF4\uB2F5\uC73C\uB85C
+          \uBD95\uB300 1\uAC1C\uB97C \uBC1B\uC558\uB2E4."
         healthChange: 0
         maxHealthChange: 0
         stats: []
@@ -140,7 +227,7 @@ MonoBehaviour:
         - item: {fileID: 11400000, guid: 46349c2e4eb147778fcba8208f802d7b, type: 2}
           amount: 1
       failure:
-        narrative: "행동을 마쳤다."
+        narrative: "\uD589\uB3D9\uC744 \uB9C8\uCCE4\uB2E4."
         healthChange: 0
         maxHealthChange: 0
         stats: []

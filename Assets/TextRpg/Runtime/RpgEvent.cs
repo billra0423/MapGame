@@ -45,11 +45,18 @@ namespace MapGame.TextRpg
     [Serializable]
     public sealed class ItemInteraction
     {
+        // Kept only for migrating older assets. Reactions use requiredTag.
+        [HideInInspector]
         public RpgItem item;
+        public string requiredTag;
+        [Min(1)] public int minimumLevel = 1;
         [Min(1)] public int amount = 1;
         public bool consume = true;
         public string title = "아이템 특수 상호작용";
         [TextArea(3, 8)] public string narrative = "아이템을 사용해 새로운 상황이 펼쳐집니다.";
+        [TextArea(2, 6)] public string insufficientLevelNarrative = "{item}의 힘이 닿았지만 상황을 바꾸기에는 미약했다.";
+        [TextArea(2, 6)] public string insufficientAmountNarrative = "{item}로 방법을 시험해 보았지만 준비한 분량으로는 끝까지 이어가지 못했다.";
+        [TextArea(2, 6)] public string alreadyUsedNarrative = "같은 방법을 되풀이하는 사이 기회가 지나가 버렸다.";
         public List<EventChoice> choices = new List<EventChoice>
         {
             new EventChoice { label = "계속 진행한다" },
@@ -60,9 +67,18 @@ namespace MapGame.TextRpg
     [CreateAssetMenu(menuName = "Text RPG/Event", fileName = "New Event")]
     public sealed class RpgEvent : ScriptableObject
     {
+        [Tooltip("저장 호환성 확인에 사용하는 고유 ID입니다.")]
+        public string persistentId;
         public string title = "새로운 사건";
+        [Header("Event illustration (background and object stay separate)")]
+        public Sprite illustrationBackground;
+        public Sprite illustrationObject;
+        [Range(0f, 1f)] public float illustrationObjectX = 0.65f;
+        [Range(0f, 1f)] public float illustrationObjectY = 0.4f;
+        [Range(0.1f, 1f)] public float illustrationObjectSize = 0.65f;
         [TextArea(3, 12)] public string narrative = "이 칸에서 일어나는 사건을 작성하세요.";
         [Tooltip("해결 후 같은 칸에서 다시 실행할 수 있습니다.")] public bool repeatable;
+        [TextArea(2, 6)] public string unsupportedItemNarrative = "{item}로 주변을 살펴보고 방법을 시험했지만 눈에 띄는 변화는 없었다.";
         public List<EventChoice> choices = new List<EventChoice>
         {
             new EventChoice { label = "조사한다" },
@@ -70,17 +86,22 @@ namespace MapGame.TextRpg
         };
         [Tooltip("기본 선택지와 별개로, 전용 슬롯에서 아이템을 사용했을 때 열리는 사건입니다.")]
         public List<ItemInteraction> itemInteractions = new List<ItemInteraction>();
+        [SerializeReference, Tooltip("설정하면 일반 선택 대신 공격·방어·기술·도주를 진행합니다.")]
+        public CombatDefinition combat;
 
         // Both the Inspector and the executor reject invalid content; no silent auto-repair.
         public bool IsValid(out string error)
         {
+            if (combat != null && !combat.IsValid(out error)) return false;
             if (!ValidChoices(choices, out error)) return false;
             if (itemInteractions == null) { error = "특수 상호작용 목록이 없습니다."; return false; }
-            var seen = new HashSet<RpgItem>();
+            var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             foreach (ItemInteraction interaction in itemInteractions)
             {
-                if (interaction == null || interaction.item == null || interaction.amount < 1 || !seen.Add(interaction.item))
-                { error = "특수 상호작용의 아이템·수량과 중복 지정을 확인하세요."; return false; }
+                if (interaction == null || RpgItem.NormalizeTag(interaction.requiredTag).Length == 0 ||
+                    interaction.minimumLevel < 1 || interaction.amount < 1 ||
+                    !seen.Add(RpgItem.NormalizeTag(interaction.requiredTag) + "\n" + interaction.minimumLevel))
+                { error = "특수 상호작용의 내부 속성·레벨·수량과 중복 지정을 확인하세요."; return false; }
                 if (!ValidChoices(interaction.choices, out error)) return false;
             }
             error = null;
@@ -104,11 +125,12 @@ namespace MapGame.TextRpg
             return true;
         }
 
-        private static bool ValidOutcome(EventOutcome result)
+        internal static bool ValidOutcome(EventOutcome result)
         {
+            if (result == null) return false;
             if (result.rewards == null || result.stats == null) return false;
             foreach (ItemAmount reward in result.rewards)
-                if (reward == null || reward.item == null || reward.amount < 1) return false;
+                if (reward == null || reward.item == null || reward.amount < 1 || !reward.item.IsValid(out _)) return false;
             foreach (StatChange stat in result.stats)
                 if (stat == null || !Enum.IsDefined(typeof(RpgStat), stat.stat)) return false;
             return true;

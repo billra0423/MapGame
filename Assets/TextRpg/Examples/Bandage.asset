@@ -12,6 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e910fd42ee0a4edf8c363c9af15e9339, type: 3}
   m_Name: Bandage
   m_EditorClassIdentifier: 
+  persistentId: 46349c2e4eb147778fcba8208f802d7b
   displayName: "붕대"
-  description: "상처를 치료하는 일회용 붕대."
+  description: "상처를 덮을 수 있는 깨끗한 천. 부드럽지만 길게 당기면 쉽게 늘어난다."
   icon: {fileID: 0}
+  selfHeal: 12
+  tags:
+  - tag: "Medicine"
+    level: 1
+  - tag: "Bind"
+    level: 1

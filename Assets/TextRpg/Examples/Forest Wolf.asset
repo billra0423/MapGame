@@ -1,0 +1,94 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 177caed532934ace8c3531bda9259b30, type: 3}
+  m_Name: Forest Wolf
+  m_EditorClassIdentifier: Assembly-CSharp::MapGame.TextRpg.RpgEvent
+  persistentId: 4b9ffa16260311a4b96bc96b510f272b
+  title: "\uC232\uAE38\uC758 \uAD76\uC8FC\uB9B0 \uB291\uB300"
+  illustrationBackground: {fileID: 21300000, guid: ed428f9c95b0f2e43973b8b72ef33e7d, type: 3}
+  illustrationObject: {fileID: 0}
+  illustrationObjectX: 0.65
+  illustrationObjectY: 0.4
+  illustrationObjectSize: 0.65
+  narrative: "\uC232\uAE38\uC744 \uAC00\uB85C\uB9C9\uC740 \uB291\uB300\uAC00 \uBAB8\uC744
+    \uB0AE\uCD94\uACE0 \uB2E4\uAC00\uC628\uB2E4. \uBC1C\uC790\uAD6D\uC744 \uC0B4\uD53C\uB358
+    \uC0AC\uC774 \uD1F4\uB85C\uAC00 \uC881\uC544\uC84C\uB2E4.\n\n\uC815\uBA74\uC5D0\uC11C
+    \uACF5\uACA9\uD558\uAC70\uB098, \uBC29\uC5B4\uB85C \uC790\uC138\uB97C \uAC00\uB2E4\uB4EC\uACE0
+    \uAE30\uC220\uC744 \uC0AC\uC6A9\uD560 \uC218 \uC788\uB2E4. \uBB34\uB9AC\uD558\uAC8C
+    \uC2F8\uC6B0\uAE30 \uC5B4\uB835\uB2E4\uBA74 \uB3C4\uC8FC\uB97C \uC2DC\uB3C4\uD558\uC790."
+  repeatable: 0
+  unsupportedItemNarrative: "{item}\uB85C \uC8FC\uBCC0\uC744 \uC0B4\uD3B4\uBCF4\uACE0
+    \uBC29\uBC95\uC744 \uC2DC\uD5D8\uD588\uC9C0\uB9CC \uB208\uC5D0 \uB744\uB294 \uBCC0\uD654\uB294
+    \uC5C6\uC5C8\uB2E4."
+  choices:
+  - label: "\uC870\uC0AC\uD55C\uB2E4"
+    description: 
+    useStatCheck: 0
+    checkStat: 0
+    minimumStat: 5
+    success:
+      narrative: "\uC120\uD0DD\uC758 \uACB0\uACFC\uB97C \uC791\uC131\uD558\uC138\uC694."
+      healthChange: 0
+      maxHealthChange: 0
+      stats: []
+      rewards: []
+    failure:
+      narrative: "\uC120\uD0DD\uC758 \uACB0\uACFC\uB97C \uC791\uC131\uD558\uC138\uC694."
+      healthChange: 0
+      maxHealthChange: 0
+      stats: []
+      rewards: []
+  - label: "\uC9C0\uB098\uAC04\uB2E4"
+    description: 
+    useStatCheck: 0
+    checkStat: 0
+    minimumStat: 5
+    success:
+      narrative: "\uC120\uD0DD\uC758 \uACB0\uACFC\uB97C \uC791\uC131\uD558\uC138\uC694."
+      healthChange: 0
+      maxHealthChange: 0
+      stats: []
+      rewards: []
+    failure:
+      narrative: "\uC120\uD0DD\uC758 \uACB0\uACFC\uB97C \uC791\uC131\uD558\uC138\uC694."
+      healthChange: 0
+      maxHealthChange: 0
+      stats: []
+      rewards: []
+  itemInteractions: []
+  combat:
+    rid: 7269502788715675649
+  references:
+    version: 2
+    RefIds:
+    - rid: 7269502788715675649
+      type: {class: CombatDefinition, ns: MapGame.TextRpg, asm: Assembly-CSharp}
+      data:
+        enemyName: "\uD68C\uC0C9 \uB291\uB300"
+        maxHealth: 42
+        attack: 9
+        defense: 2
+        agility: 3
+        focus: 3
+        victory:
+          narrative: "\uB291\uB300\uB97C \uBB3C\uB9AC\uCE58\uACE0 \uC232\uAE38\uC744
+            \uD655\uBCF4\uD588\uB2E4. \uD798\uC774 1 \uC62C\uB790\uACE0 \uB0A0\uACE0\uAE30
+            2\uAC1C\uB97C \uC5BB\uC5C8\uB2E4. \uC228\uC744 \uACE0\uB974\uBA70 \uCCB4\uB825
+            6\uC744 \uD68C\uBCF5\uD588\uB2E4."
+          healthChange: 6
+          maxHealthChange: 0
+          stats:
+          - stat: 0
+            amount: 1
+          rewards:
+          - item: {fileID: 11400000, guid: 9b653ed1ae065113853860a48a599cc8, type: 2}
+            amount: 2

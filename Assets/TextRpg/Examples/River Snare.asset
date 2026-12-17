@@ -1,0 +1,134 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 177caed532934ace8c3531bda9259b30, type: 3}
+  m_Name: River Snare
+  m_EditorClassIdentifier: 
+  persistentId: 22ceba77ea545b18b3839d0e1ebe09b9
+  title: "\uBB3C \uC704\uC758 \uC791\uC740 \uC8FC\uBA38\uB2C8"
+  illustrationBackground: {fileID: 21300000, guid: a51540089d8e72e42a4a3c464f5604bf, type: 3}
+  illustrationObject: {fileID: 0}
+  illustrationObjectX: 0.65
+  illustrationObjectY: 0.4
+  illustrationObjectSize: 0.65
+  narrative: "\uAE09\uD55C \uBB3C\uC0B4 \uAC00\uC6B4\uB370 \uB098\uBB47\uAC00\uC9C0\uC5D0
+    \uC791\uC740 \uC8FC\uBA38\uB2C8\uAC00 \uAC78\uB824 \uC788\uB2E4. \uBC1C\uC744
+    \uB514\uB51C \uB3CC\uB4E4\uC740 \uC816\uC5B4 \uC788\uACE0 \uC8FC\uBA38\uB2C8\uB294
+    \uBB3C\uC774 \uBD88\uC5B4\uB0A0 \uB54C\uB9C8\uB2E4 \uD754\uB4E4\uB9B0\uB2E4."
+  repeatable: 0
+  unsupportedItemNarrative: "\uBB3C\uC0B4\uC774 \uC8FC\uBCC0\uC744 \uC2A4\uCE58\uACE0
+    \uC9C0\uB098\uAC04\uB2E4. \uC8FC\uBA38\uB2C8\uC758 \uC704\uCE58\uB294 \uB2EC\uB77C\uC9C0\uC9C0
+    \uC54A\uC558\uB2E4."
+  choices:
+  - label: "\uB3CC\uC744 \uBC1F\uC544 \uAC00\uAE4C\uC774 \uAC00 \uBCF8\uB2E4"
+    description: 
+    useStatCheck: 1
+    checkStat: 1
+    minimumStat: 6
+    success:
+      narrative: "\uBB3C\uC0B4\uC774 \uC57D\uD574\uC9C0\uB294 \uD2C8\uC5D0 \uC8FC\uBA38\uB2C8\uB97C
+        \uAC74\uC84C\uB2E4."
+      healthChange: 0
+      maxHealthChange: 0
+      stats: []
+      rewards:
+      - item: {fileID: 11400000, guid: 46349c2e4eb147778fcba8208f802d7b, type: 2}
+        amount: 1
+      - item: {fileID: 11400000, guid: 8a8c3abade1f5cc293b2d5f53ef5c834, type: 2}
+        amount: 1
+    failure:
+      narrative: "\uCC28\uAC00\uC6B4 \uBB3C\uC5D0 \uBC1C\uC744 \uBE60\uB728\uB838\uB2E4.
+        \uB354 \uAC00\uAE4C\uC774 \uAC00\uAE30 \uC804\uC5D0 \uB3CC\uC544\uC654\uB2E4."
+      healthChange: -6
+      maxHealthChange: 0
+      stats: []
+      rewards: []
+  - label: "\uBB3C\uC0B4\uACFC \uB3CC\uC544\uAC08 \uAE38\uC744 \uAE30\uB85D\uD55C\uB2E4"
+    description: 
+    useStatCheck: 0
+    checkStat: 0
+    minimumStat: 5
+    success:
+      narrative: "\uAC74\uB108\uAE30 \uC26C\uC6B4 \uC595\uC740 \uACF3\uC744 \uD45C\uC2DC\uD588\uB2E4."
+      healthChange: 0
+      maxHealthChange: 0
+      stats:
+      - stat: 2
+        amount: 1
+      rewards: []
+    failure:
+      narrative: "\uD589\uB3D9\uC744 \uB9C8\uCCE4\uB2E4."
+      healthChange: 0
+      maxHealthChange: 0
+      stats: []
+      rewards: []
+  itemInteractions:
+  - item: {fileID: 0}
+    requiredTag: Bind
+    minimumLevel: 2
+    amount: 1
+    consume: 0
+    title: "\uBD99\uC7A1\uC740 \uC8FC\uBA38\uB2C8"
+    narrative: "\uD754\uB4E4\uB9AC\uB358 \uC8FC\uBA38\uB2C8\uAC00 \uC190\uC774 \uB2FF\uB294
+      \uCABD\uC73C\uB85C \uC6C0\uC9C1\uC778\uB2E4. \uBB3C\uC0B4\uC5D0 \uBC84\uD2F8
+      \uC9C0\uC810\uC744 \uC7A1\uC558\uB2E4."
+    insufficientLevelNarrative: "\uB2FF\uAE30 \uC804\uC5D0 \uB05D\uC774 \uBB3C\uC0B4\uC5D0
+      \uD729\uC4F8\uB9B0\uB2E4. \uC8FC\uBA38\uB2C8\uB294 \uC544\uC9C1 \uBA40\uB9AC
+      \uD754\uB4E4\uB9B0\uB2E4."
+    insufficientAmountNarrative: "\uC190\uB304 \uBD80\uBD84\uB9CC \uC870\uAE08 \uB2EC\uB77C\uC84C\uB2E4.
+      \uB0A8\uC740 \uBD80\uBD84\uC740 \uADF8\uB300\uB85C\uC5EC\uC11C \uC2DC\uB3C4\uB97C
+      \uB9C8\uBB34\uB9AC\uD588\uB2E4."
+    alreadyUsedNarrative: "\uC774 \uBC29\uBC95\uC73C\uB85C \uBC14\uAFBC \uBD80\uBD84\uC740
+      \uADF8\uB300\uB85C\uB2E4. \uD55C \uBC88 \uB354 \uC190\uB300\uB3C4 \uC0C8\uB85C\uC6B4
+      \uBCC0\uD654\uB294 \uC0DD\uAE30\uC9C0 \uC54A\uB294\uB2E4."
+    choices:
+    - label: "\uC8FC\uBA38\uB2C8\uB97C \uB05D\uAE4C\uC9C0 \uB04C\uC5B4\uC628\uB2E4"
+      description: 
+      useStatCheck: 0
+      checkStat: 0
+      minimumStat: 5
+      success:
+        narrative: "\uC816\uC9C0 \uC54A\uC740 \uCE7C\uACFC \uCC9C \uC870\uAC01\uC744
+          \uAEBC\uB0C8\uB2E4."
+        healthChange: 0
+        maxHealthChange: 0
+        stats: []
+        rewards:
+        - item: {fileID: 11400000, guid: 188a47aba2965e32a550fbef86e97a23, type: 2}
+          amount: 1
+        - item: {fileID: 11400000, guid: 46349c2e4eb147778fcba8208f802d7b, type: 2}
+          amount: 1
+      failure:
+        narrative: "\uD589\uB3D9\uC744 \uB9C8\uCCE4\uB2E4."
+        healthChange: 0
+        maxHealthChange: 0
+        stats: []
+        rewards: []
+    - label: "\uBB3C\uC5D0 \uD729\uC4F8\uB9B4 \uB2E4\uB978 \uC9D0\uB3C4 \uAC74\uC9C4\uB2E4"
+      description: 
+      useStatCheck: 0
+      checkStat: 0
+      minimumStat: 5
+      success:
+        narrative: "\uC816\uC740 \uBC27\uC904 \uD55C \uAFB8\uB7EC\uBBF8\uB97C \uAC74\uC838
+          \uB9D0\uB838\uB2E4."
+        healthChange: 0
+        maxHealthChange: 0
+        stats: []
+        rewards:
+        - item: {fileID: 11400000, guid: 5f71f0eef72b53369c73c2639055271e, type: 2}
+          amount: 1
+      failure:
+        narrative: "\uD589\uB3D9\uC744 \uB9C8\uCCE4\uB2E4."
+        healthChange: 0
+        maxHealthChange: 0
+        stats: []
+        rewards: []

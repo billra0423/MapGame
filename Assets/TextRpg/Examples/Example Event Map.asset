@@ -12,7 +12,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 87f2ef0d92194889a6eee9e689dffaf0, type: 3}
   m_Name: Example Event Map
   m_EditorClassIdentifier: 
+  persistentId: fb2fe46498aa4c86a2c71e3d50b6d878
   defaultEvent: {fileID: 11400000, guid: 1be1a22375a3452f9e22361084d82f2f, type: 2}
+  defaultEvents:
+  - {fileID: 11400000, guid: 1be1a22375a3452f9e22361084d82f2f, type: 2}
+  - {fileID: 11400000, guid: 0adb717522dd5391901c0392deffcc7a, type: 2}
+  - {fileID: 11400000, guid: 223e3edf39ad58abaf24a44dcd2af3c8, type: 2}
+  - {fileID: 11400000, guid: b5ca34169f9d54d786b6ca1913458645, type: 2}
+  - {fileID: 11400000, guid: 22ceba77ea545b18b3839d0e1ebe09b9, type: 2}
+  - {fileID: 11400000, guid: b8595a25e3e856e89681af5e6dda6f1e, type: 2}
+  - {fileID: 11400000, guid: bdca44621f95506fbb1c0e690208686f, type: 2}
+  - {fileID: 11400000, guid: ac73ed995b8b5bd787573bccaf96b007, type: 2}
+  - {fileID: 11400000, guid: 4a826475e7c75048a31c41cb13194916, type: 2}
+  - {fileID: 11400000, guid: 5c71118820ae5808a1a4cd86fd9da13b, type: 2}
+  - {fileID: 11400000, guid: 0744276c91a05f7fafbf3297e9af3393, type: 2}
+  - {fileID: 11400000, guid: 71919c0b7a3c50cca43d67ccb29e88a7, type: 2}
+  - {fileID: 11400000, guid: bd1a9dea3bf354fd8c0fb2bd89b5b5ad, type: 2}
+  - {fileID: 11400000, guid: 17ba69156c6e53d5898debc1a3b13413, type: 2}
+  - {fileID: 11400000, guid: 063f220e34be5627a098c388650bcb4a, type: 2}
+  - {fileID: 11400000, guid: 01579bc9cce3580cbd301570f6aa6e30, type: 2}
+  - {fileID: 11400000, guid: a4213605680752f2a70741a230c5612c, type: 2}
   overrides:
   - column: 1
     row: 2
@@ -20,3 +39,31 @@ MonoBehaviour:
   - column: 2
     row: 3
     encounter: {fileID: 11400000, guid: 402d2b34ac4c47a3a29b86d925a3407f, type: 2}
+  - column: 3
+    row: 2
+    encounter: {fileID: 11400000, guid: 8c237d9fbb9743de8e67f7d510277de5, type: 2}
+  - column: 5
+    row: 4
+    encounter: {fileID: 11400000, guid: ab92f2d7b28c42b1b650f22bd9c18051, type: 2}
+  - column: 9
+    row: 6
+    encounter: {fileID: 11400000, guid: c75d689fda694b9ea62280dd12df746c, type: 2}
+  - column: 14
+    row: 10
+    encounter: {fileID: 11400000, guid: fe38337c986e46e293bba6397065c43d, type: 2}
+  - column: 2
+    row: 2
+    encounter: {fileID: 11400000, guid: 4b9ffa16260311a4b96bc96b510f272b, type: 2}
+  - column: 6
+    row: 4
+    encounter: {fileID: 11400000, guid: 31b7d382e0be1bf47b31c6b4dee3e8c9, type: 2}
+  - column: 11
+    row: 8
+    encounter: {fileID: 11400000, guid: 625573c3398347b428355cc723867422, type: 2}
+  - column: 4
+    row: 3
+    encounter: {fileID: 11400000, guid: 5c71118820ae5808a1a4cd86fd9da13b, type: 2}
+  adaptiveEncounters: 1
+  adaptiveCombat:
+  - {fileID: 11400000, guid: 31b7d382e0be1bf47b31c6b4dee3e8c9, type: 2}
+  - {fileID: 11400000, guid: 625573c3398347b428355cc723867422, type: 2}

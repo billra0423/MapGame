@@ -12,6 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e910fd42ee0a4edf8c363c9af15e9339, type: 3}
   m_Name: Healing Herb
   m_EditorClassIdentifier: 
+  persistentId: dc748e004de34ff0b70adeafc15ebaf6
   displayName: "치유 약초"
-  description: "여행 중 얻은 약초. 다른 이벤트의 재료로 사용할 수 있다."
+  description: "잎을 건드리면 맑은 향이 퍼진다. 물기가 마르지 않도록 싸 두었다."
   icon: {fileID: 0}
+  selfHeal: 24
+  tags:
+  - tag: "Medicine"
+    level: 2
+  - tag: "Aroma"
+    level: 1

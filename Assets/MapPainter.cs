@@ -5,22 +5,24 @@ using UnityEngine.UI;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using MapGame.TextRpg;
+using MapGame.Drawing;
+using MapGame.MapStamps;
 
 public sealed class MapPainter : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, IPointerClickHandler, IBeginDragHandler, IDragHandler, IEndDragHandler, IScrollHandler
 {
-    private const int RowCount = 10;
-    private const int ColumnCount = 15;
-    private const int CanvasHeight = 2048;
-    private const int CanvasWidth = 3072;
-    private const int MaxUndoSteps = 30;
+    private const int RowCount = RpgEventMap.Rows;
+    private const int ColumnCount = RpgEventMap.Columns;
+    private const int CanvasHeight = MapDrawingCanvas.Height;
+    private const int CanvasWidth = MapDrawingCanvas.Width;
 
-    private readonly Stack<Dictionary<int, Color32>> undo = new Stack<Dictionary<int, Color32>>();
     private readonly Dictionary<string, MapPoint> mapPoints = new Dictionary<string, MapPoint>();
-    private Dictionary<int, Color32> currentStroke;
-    private Texture2D drawing;
-    private Color32[] pixels;
+    private MapDrawingCanvas canvas;
+    // Unity keeps this native reference through hot reload even though the managed owner is rebuilt.
+    private Texture2D ownedTexture;
     private bool erasing;
     private bool dragging;
+    private bool strokeUsesMouse;
+    private int strokePointerId;
     private bool panning;
     private bool moveClickCancelled;
     private float zoom = 1f;
@@ -31,6 +33,7 @@ public sealed class MapPainter : MonoBehaviour, IPointerDownHandler, IPointerUpH
     [SerializeField] private RawImage drawingImage;
     [SerializeField] private GameObject gridOverlay;
     [SerializeField] private RectTransform markerTemplate;
+    [SerializeField] private MapStampController stampController;
     [Header("Player navigation (scene objects)")]
     [SerializeField] private RpgEventController rpgController;
     [SerializeField] private RectTransform playerMarker;
@@ -47,18 +50,30 @@ public sealed class MapPainter : MonoBehaviour, IPointerDownHandler, IPointerUpH
     [SerializeField] private Color penColor = new Color32(38, 53, 72, 255);
     private bool showGrid = true;
     [SerializeField, Range(2, 40)] private int penSize = 8;
-    private Vector2? previousPixel;
-    private int dirtyMinX, dirtyMinY, dirtyMaxX, dirtyMaxY;
     private bool savePending;
     private float saveAt;
     private string savePath;
+    private bool inputBlocked;
+    private bool eventPopupBlocked;
+    private bool stampMode;
 
-    private static readonly Color32 Clear = new Color32(255, 255, 255, 0);
+    public bool InputBlocked => inputBlocked || eventPopupBlocked;
+    public bool SelectedStampMode => stampMode;
+
+    public void SetEventPopupBlocked(bool blocked)
+    {
+        if (blocked) FlushDrawing();
+        eventPopupBlocked = blocked;
+    }
+
+    public void SetInputBlocked(bool blocked)
+    {
+        if (blocked) FlushDrawing();
+        inputBlocked = blocked;
+    }
 
     private struct MapPoint
     {
-        public Vector2 coordinate;
-        public Color color;
         public RectTransform view;
     }
 
@@ -70,19 +85,19 @@ public sealed class MapPainter : MonoBehaviour, IPointerDownHandler, IPointerUpH
             coordinate.x < 0f || coordinate.x >= ColumnCount || coordinate.y < 0f || coordinate.y >= RowCount)
             return false;
         if (mapBoard == null || markerTemplate == null) return false;
-        if (!mapPoints.TryGetValue(id, out MapPoint point))
+        if (!mapPoints.TryGetValue(id, out MapPoint point) || point.view == null)
         {
             // Only data markers clone the inspector-authored template. The drawing UI is saved in the scene.
             point.view = Instantiate(markerTemplate, mapBoard);
             point.view.name = "Map Point " + id;
             point.view.gameObject.SetActive(true);
         }
-        point.coordinate = coordinate;
-        point.color = color;
         point.view.anchorMin = point.view.anchorMax = new Vector2(coordinate.x / ColumnCount, 1f - coordinate.y / RowCount);
         point.view.anchoredPosition = Vector2.zero;
-        point.view.GetComponent<Image>().color = color;
-        point.view.GetComponentInChildren<Text>().text = ((char)('A' + (int)coordinate.x)).ToString() + ((int)coordinate.y + 1);
+        Image image = point.view.GetComponent<Image>();
+        if (image != null) image.color = color;
+        Text label = point.view.GetComponentInChildren<Text>();
+        if (label != null) label.text = ((char)('A' + (int)coordinate.x)).ToString() + ((int)coordinate.y + 1);
         mapPoints[id] = point;
         return true;
     }
@@ -97,7 +112,7 @@ public sealed class MapPainter : MonoBehaviour, IPointerDownHandler, IPointerUpH
     public bool RemoveMapPoint(string id)
     {
         if (string.IsNullOrEmpty(id) || !mapPoints.TryGetValue(id, out MapPoint point)) return false;
-        Destroy(point.view.gameObject);
+        if (point.view != null) Destroy(point.view.gameObject);
         return mapPoints.Remove(id);
     }
 
@@ -105,20 +120,30 @@ public sealed class MapPainter : MonoBehaviour, IPointerDownHandler, IPointerUpH
     {
         RefreshTools();
         savePath = Path.Combine(Application.persistentDataPath, "player_map.png");
-        drawing = new Texture2D(CanvasWidth, CanvasHeight, TextureFormat.RGBA32, false);
-        drawing.filterMode = FilterMode.Bilinear;
-        pixels = new Color32[CanvasWidth * CanvasHeight];
-        for (int i = 0; i < pixels.Length; i++) pixels[i] = Clear;
-        if (!TryLoadDrawing())
+        EnsureDrawing();
+    }
+
+    private void OnEnable() { EnsureDrawing(); }
+
+    private void EnsureDrawing()
+    {
+        // Domain reload discards this managed owner, so recreate it from the saved PNG.
+        if (canvas == null || canvas.Texture == null)
         {
-            if (drawing.width != CanvasWidth || drawing.height != CanvasHeight)
+            if (ownedTexture != null && ownedTexture.width == CanvasWidth && ownedTexture.height == CanvasHeight)
+                canvas = new MapDrawingCanvas(ownedTexture);
+            else
             {
-                Destroy(drawing);
-                drawing = new Texture2D(CanvasWidth, CanvasHeight, TextureFormat.RGBA32, false);
-                drawing.filterMode = FilterMode.Bilinear;
+                canvas?.Dispose();
+                ReleaseOwnedTexture();
+                if (string.IsNullOrEmpty(savePath)) savePath = Path.Combine(Application.persistentDataPath, "player_map.png");
+                canvas = new MapDrawingCanvas();
+                ownedTexture = canvas.Texture;
+                if (canvas.TryLoad(savePath, out bool migrated, out string error) && migrated) QueueSave();
+                if (error != null) Debug.LogWarning("Could not load player map: " + error, this);
             }
-            ApplyPixels();
         }
+        if (drawingImage != null) drawingImage.texture = canvas.Texture;
     }
 
     private void Start()
@@ -129,7 +154,7 @@ public sealed class MapPainter : MonoBehaviour, IPointerDownHandler, IPointerUpH
             enabled = false;
             return;
         }
-        drawingImage.texture = drawing;
+        drawingImage.texture = canvas.Texture;
         Canvas.ForceUpdateCanvases();
         if (followPlayer) zoom = playerZoom;
         UpdateBoardLayout();
@@ -139,27 +164,47 @@ public sealed class MapPainter : MonoBehaviour, IPointerDownHandler, IPointerUpH
 
     private void Update()
     {
-        if (savePending && Time.unscaledTime >= saveAt) SaveDrawing();
+        if (savePending && !dragging && Time.unscaledTime >= saveAt) SaveDrawing();
+        if (InputBlocked) return;
         Keyboard keyboard = Keyboard.current;
         if (keyboard != null && (keyboard.leftCtrlKey.isPressed || keyboard.rightCtrlKey.isPressed) && keyboard.zKey.wasPressedThisFrame) Undo();
-        if (Mouse.current != null && !Mouse.current.leftButton.isPressed && dragging) FinishStroke();
+        if (strokeUsesMouse && Mouse.current != null && !Mouse.current.leftButton.isPressed && dragging) FinishStroke();
         if (Mouse.current != null && !Mouse.current.middleButton.isPressed) panning = false;
     }
 
     private void OnApplicationPause(bool paused)
     {
-        if (paused && savePending) SaveDrawing();
+        if (paused) FlushDrawing();
+    }
+
+    private void OnApplicationFocus(bool focused)
+    {
+        if (!focused) FlushDrawing();
     }
 
     private void OnDestroy()
     {
-        if (savePending) SaveDrawing();
-        if (drawing != null) Destroy(drawing);
+        FlushDrawing();
+        if (canvas != null && ownedTexture == canvas.Texture) ownedTexture = null;
+        canvas?.Dispose();
+        canvas = null;
+        ReleaseOwnedTexture();
     }
 
-    public void SelectMove() { FinishStroke(); movementMode = true; RefreshTools(); }
-    public void SelectDraw() { FinishStroke(); movementMode = false; erasing = false; RefreshTools(); }
-    public void SelectErase() { FinishStroke(); movementMode = false; erasing = true; RefreshTools(); }
+    private void ReleaseOwnedTexture()
+    {
+        if (ownedTexture != null)
+        {
+            if (Application.isPlaying) Destroy(ownedTexture);
+            else DestroyImmediate(ownedTexture);
+        }
+        ownedTexture = null;
+    }
+
+    public void SelectMove() { FinishStroke(); stampMode = false; movementMode = true; RefreshTools(); }
+    public void SelectDraw() { FinishStroke(); stampMode = false; movementMode = false; erasing = false; RefreshTools(); }
+    public void SelectErase() { FinishStroke(); stampMode = false; movementMode = false; erasing = true; RefreshTools(); }
+    public void SelectStampMode() { FinishStroke(); stampMode = true; movementMode = false; RefreshTools(); }
     public void IncreasePenSize() { penSize = Mathf.Min(40, penSize + 2); RefreshTools(); }
     public void DecreasePenSize() { penSize = Mathf.Max(2, penSize - 2); RefreshTools(); }
     public void ZoomIn() { SetZoom(zoom * 1.25f); }
@@ -173,6 +218,7 @@ public sealed class MapPainter : MonoBehaviour, IPointerDownHandler, IPointerUpH
         FinishStroke();
         color.a = 1f;
         penColor = color;
+        stampMode = false;
         movementMode = false;
         erasing = false;
         RefreshTools();
@@ -181,8 +227,9 @@ public sealed class MapPainter : MonoBehaviour, IPointerDownHandler, IPointerUpH
     {
         if (gridOverlay != null) gridOverlay.SetActive(showGrid);
         if (selectedColorPreview != null) selectedColorPreview.color = penColor;
-        if (toolStatus != null) toolStatus.text = (movementMode ? "Move" : erasing ? "Erase" : "Draw") +
-            " | Size " + penSize + " | Grid " + (showGrid ? "On" : "Off");
+        if (toolStatus != null) toolStatus.text = stampMode && stampController != null
+            ? "도장 · " + (stampController.RemoveMode ? "지우기" : MapStampController.Label(stampController.SelectedKind)) + " | 칸을 눌러 기록"
+            : (movementMode ? "Move" : erasing ? "Erase" : "Draw") + " | Size " + penSize + " | Grid " + (showGrid ? "On" : "Off");
     }
 
     private void SetZoom(float value) { zoom = Mathf.Clamp(value, 1f, 20f); UpdateBoardLayout(); }
@@ -250,7 +297,7 @@ public sealed class MapPainter : MonoBehaviour, IPointerDownHandler, IPointerUpH
     private bool GetPixelPosition(PointerEventData e, out Vector2 pixel)
     {
         pixel = default;
-        if (mapBoard == null || !RectTransformUtility.RectangleContainsScreenPoint(mapViewport, e.position, e.pressEventCamera)) return false;
+        if (mapBoard == null || mapViewport == null || !RectTransformUtility.RectangleContainsScreenPoint(mapViewport, e.position, e.pressEventCamera)) return false;
         if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(mapBoard, e.position, e.pressEventCamera, out Vector2 local) || !mapBoard.rect.Contains(local)) return false;
         Rect rect = mapBoard.rect;
         pixel = new Vector2((local.x - rect.xMin) / rect.width * CanvasWidth,
@@ -260,6 +307,7 @@ public sealed class MapPainter : MonoBehaviour, IPointerDownHandler, IPointerUpH
 
     public void OnPointerDown(PointerEventData e)
     {
+        if (InputBlocked) return;
         moveClickCancelled = false;
         eventCamera = e.pressEventCamera;
         if (e.button == PointerEventData.InputButton.Middle)
@@ -269,26 +317,30 @@ public sealed class MapPainter : MonoBehaviour, IPointerDownHandler, IPointerUpH
             return;
         }
         if (e.button != PointerEventData.InputButton.Left || !GetPixelPosition(e, out Vector2 pixel)) return;
-        if (movementMode) return; // Movement commits on a click, never on a drag.
-        if (undo.Count >= MaxUndoSteps)
-        {
-            Dictionary<int, Color32>[] history = undo.ToArray();
-            undo.Clear();
-            for (int i = history.Length - 2; i >= 0; i--) undo.Push(history[i]);
-        }
-        currentStroke = new Dictionary<int, Color32>();
-        undo.Push(currentStroke);
+        if (movementMode || stampMode || canvas == null) return; // Move/stamp commit on a click, never on a drag.
+        FinishStroke();
+        canvas.BeginStroke();
         dragging = true;
-        previousPixel = null;
-        PaintAt(pixel);
+        strokePointerId = e.pointerId;
+        strokeUsesMouse = e is UnityEngine.InputSystem.UI.ExtendedPointerEventData input
+            ? input.device is Mouse : e.pointerId < 0;
+        canvas.PaintAt(pixel, penColor, penSize, erasing);
     }
 
-    public void OnBeginDrag(PointerEventData e) { moveClickCancelled = true; }
+    public void OnBeginDrag(PointerEventData e) { if (!InputBlocked) moveClickCancelled = true; }
     public void OnPointerClick(PointerEventData e)
     {
-        if (!movementMode || moveClickCancelled || e.button != PointerEventData.InputButton.Left || rpgController == null) return;
+        if (InputBlocked || moveClickCancelled || e.button != PointerEventData.InputButton.Left) return;
         if (!GetPixelPosition(e, out Vector2 pixel)) return;
         if (!RpgMapTravel.TryGetCell(pixel.x / CanvasWidth, 1f - pixel.y / CanvasHeight, out int column, out int row)) return;
+        if (stampMode)
+        {
+            if (stampController == null) return;
+            if (stampController.RemoveMode) stampController.TryRemoveAtCell(column, row);
+            else stampController.TryPlaceAtCell(column, row);
+            return;
+        }
+        if (!movementMode || rpgController == null) return;
         if (rpgController.MoveToCell(column, row))
         {
             followPlayer = true;
@@ -297,6 +349,7 @@ public sealed class MapPainter : MonoBehaviour, IPointerDownHandler, IPointerUpH
     }
     public void OnDrag(PointerEventData e)
     {
+        if (InputBlocked) return;
         if (e.button == PointerEventData.InputButton.Middle && panning)
         {
             if (RectTransformUtility.ScreenPointToLocalPointInRectangle(mapViewport, e.position, eventCamera, out Vector2 local))
@@ -306,74 +359,42 @@ public sealed class MapPainter : MonoBehaviour, IPointerDownHandler, IPointerUpH
                 UpdateBoardLayout();
             }
         }
-        else if (e.button == PointerEventData.InputButton.Left && dragging)
+        else if (e.button == PointerEventData.InputButton.Left && dragging && e.pointerId == strokePointerId)
         {
-            if (GetPixelPosition(e, out Vector2 pixel)) PaintAt(pixel);
-            else previousPixel = null;
+            if (GetPixelPosition(e, out Vector2 pixel)) canvas.PaintAt(pixel, penColor, penSize, erasing);
+            else canvas.BreakStroke();
         }
     }
     public void OnPointerUp(PointerEventData e)
     {
-        if (e.button == PointerEventData.InputButton.Left) FinishStroke();
+        if (e.button == PointerEventData.InputButton.Left && e.pointerId == strokePointerId) FinishStroke();
         if (e.button == PointerEventData.InputButton.Middle) panning = false;
     }
     public void OnEndDrag(PointerEventData e) { OnPointerUp(e); }
-    public void OnScroll(PointerEventData e) { SetZoom(zoom * (e.scrollDelta.y > 0 ? 1.1f : 0.9f)); }
-    private void OnDisable() { FinishStroke(); panning = false; }
+    public void OnScroll(PointerEventData e)
+    {
+        if (!InputBlocked && e.scrollDelta.y != 0f) SetZoom(zoom * (e.scrollDelta.y > 0 ? 1.1f : 0.9f));
+    }
+    private void OnDisable() { FlushDrawing(); }
     private void FinishStroke()
     {
         if (!dragging) return;
         dragging = false;
-        currentStroke = null;
-        previousPixel = null;
-        QueueSave();
+        if (canvas != null && canvas.EndStroke()) QueueSave();
     }
 
-    private void PaintAt(Vector2 point)
+    private void FlushDrawing()
     {
-        dirtyMinX = CanvasWidth;
-        dirtyMinY = CanvasHeight;
-        dirtyMaxX = dirtyMaxY = -1;
-        point.x = Mathf.Clamp(point.x, 0, CanvasWidth - 1);
-        point.y = Mathf.Clamp(point.y, 0, CanvasHeight - 1);
-        if (previousPixel.HasValue)
-        {
-            Vector2 start = previousPixel.Value;
-            int steps = Mathf.Max(1, Mathf.CeilToInt(Vector2.Distance(start, point) / 2f));
-            for (int i = 0; i <= steps; i++) Stamp(Vector2.Lerp(start, point, i / (float)steps));
-        }
-        else Stamp(point);
-        previousPixel = point;
-        ApplyDirtyPixels();
-    }
-
-    private void Stamp(Vector2 center)
-    {
-        int radius = erasing ? penSize * 2 : penSize;
-        int cx = Mathf.RoundToInt(center.x);
-        int cy = Mathf.RoundToInt(center.y);
-        for (int y = Mathf.Max(0, cy - radius); y <= Mathf.Min(CanvasHeight - 1, cy + radius); y++)
-            for (int x = Mathf.Max(0, cx - radius); x <= Mathf.Min(CanvasWidth - 1, cx + radius); x++)
-                if ((x - cx) * (x - cx) + (y - cy) * (y - cy) <= radius * radius)
-                {
-                    int index = y * CanvasWidth + x;
-                    if (currentStroke != null && !currentStroke.ContainsKey(index)) currentStroke.Add(index, pixels[index]);
-                    pixels[index] = erasing ? Clear : (Color32)penColor;
-                    dirtyMinX = Mathf.Min(dirtyMinX, x);
-                    dirtyMinY = Mathf.Min(dirtyMinY, y);
-                    dirtyMaxX = Mathf.Max(dirtyMaxX, x);
-                    dirtyMaxY = Mathf.Max(dirtyMaxY, y);
-                }
+        FinishStroke();
+        panning = false;
+        if (savePending) SaveDrawing();
     }
 
     public void Undo()
     {
-        if (undo.Count == 0) return;
-        foreach (KeyValuePair<int, Color32> changed in undo.Pop()) pixels[changed.Key] = changed.Value;
+        if (stampMode) { if (stampController != null) stampController.TryUndo(); return; }
+        if (canvas == null || !canvas.Undo()) return;
         dragging = false;
-        currentStroke = null;
-        previousPixel = null;
-        ApplyPixels();
         QueueSave();
     }
 
@@ -383,69 +404,16 @@ public sealed class MapPainter : MonoBehaviour, IPointerDownHandler, IPointerUpH
         saveAt = Time.unscaledTime + 0.5f;
     }
 
-    private bool TryLoadDrawing()
-    {
-        if (!File.Exists(savePath)) return false;
-        try
-        {
-            byte[] data = File.ReadAllBytes(savePath);
-            if (!ImageConversion.LoadImage(drawing, data, false)) return false;
-            if (drawing.width == CanvasWidth && drawing.height == CanvasHeight)
-            {
-                pixels = drawing.GetPixels32();
-                return true;
-            }
-            if (drawing.width == CanvasHeight && drawing.height == CanvasHeight)
-            {
-                Color32[] oldPixels = drawing.GetPixels32();
-                int offsetX = 0;
-                for (int y = 0; y < CanvasHeight; y++)
-                    System.Array.Copy(oldPixels, y * CanvasHeight, pixels, y * CanvasWidth + offsetX, CanvasHeight);
-                Destroy(drawing);
-                drawing = new Texture2D(CanvasWidth, CanvasHeight, TextureFormat.RGBA32, false);
-                drawing.filterMode = FilterMode.Bilinear;
-                ApplyPixels();
-                QueueSave();
-                return true;
-            }
-            return false;
-        }
-        catch (System.Exception ex)
-        {
-            Debug.LogWarning("Could not load player map: " + ex.Message);
-            return false;
-        }
-    }
-
     public void SaveDrawing()
     {
-        try
+        if (canvas == null) return;
+        if (canvas.TrySave(savePath, out string error)) savePending = false;
+        else
         {
-            File.WriteAllBytes(savePath, drawing.EncodeToPNG());
-            savePending = false;
-        }
-        catch (System.Exception ex)
-        {
-            Debug.LogWarning("Could not save player map: " + ex.Message);
+            // A persistent storage error must not retry PNG encoding every frame.
+            savePending = true;
+            saveAt = Time.unscaledTime + 5f;
+            Debug.LogWarning("Could not save player map: " + error, this);
         }
     }
-
-    private void ApplyPixels()
-    {
-        drawing.SetPixels32(pixels);
-        drawing.Apply(false);
-    }
-
-    private void ApplyDirtyPixels()
-    {
-        if (dirtyMaxX < dirtyMinX) return;
-        int width = dirtyMaxX - dirtyMinX + 1;
-        int height = dirtyMaxY - dirtyMinY + 1;
-        Color32[] region = new Color32[width * height];
-        for (int y = 0; y < height; y++)
-            System.Array.Copy(pixels, (dirtyMinY + y) * CanvasWidth + dirtyMinX, region, y * width, width);
-        drawing.SetPixels32(dirtyMinX, dirtyMinY, width, height, region);
-        drawing.Apply(false);
-    }
-
 }

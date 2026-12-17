@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="UnityDataStubs.cs" />
+    <Compile Include="Program.cs" />
+    <Compile Include="PersistenceChecks.cs" />
+    <Compile Include="CombatChecks.cs" />
+    <Compile Include="GoalChecks.cs" />
+    <Compile Include="AdaptiveEncounterChecks.cs" />
+    <Compile Include="RecoveryChecks.cs" />
+    <Compile Include="../Runtime/RpgExpeditionGoalRules.cs" />
+    <Compile Include="../Runtime/RpgEncounterDirector.cs" />
+    <Compile Include="../Runtime/RpgCombat.cs" />
+    <Compile Include="../Runtime/RpgProgress.cs" />
+    <Compile Include="../Runtime/RpgItem.cs" />
+    <Compile Include="../Runtime/RpgEvent.cs" />
+    <Compile Include="../Runtime/RpgPlayerState.cs" />
+    <Compile Include="../Runtime/RpgEventMap.cs" />
+    <Compile Include="../Runtime/RpgEventSession.cs" />
+    <Compile Include="../Runtime/RpgMapTravel.cs" />
+  </ItemGroup>
+</Project>

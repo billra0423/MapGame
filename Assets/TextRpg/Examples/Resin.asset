@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e910fd42ee0a4edf8c363c9af15e9339, type: 3}
+  m_Name: "Resin"
+  m_EditorClassIdentifier: ""
+  persistentId: 20550cecb5e853e98cc33ec1e11fdb26
+  displayName: "끈끈한 수지"
+  description: "손끝에 오래 달라붙는 나무 수지. 짙은 숲 냄새가 난다."
+  icon: {fileID: 0}
+  tags:
+  - tag: "Adhesive"
+    level: 1
+  - tag: "Fuel"
+    level: 2

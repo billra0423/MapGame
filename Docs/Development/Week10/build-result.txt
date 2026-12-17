@@ -1,0 +1,6 @@
+Result: Succeeded
+Errors: 0
+Warnings: 1
+Bytes: 193076820
+Duration: 00:00:11.9694067
+Output: Builds\Week10\MapMaker-Windows\MapMaker.exe

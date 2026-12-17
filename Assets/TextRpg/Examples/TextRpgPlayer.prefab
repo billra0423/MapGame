@@ -46,6 +46,12 @@ MonoBehaviour:
       amount: 2
     - item: {fileID: 11400000, guid: 5f03bd9abcf44f6d993d72f4c526b5fd, type: 2}
       amount: 1
+    - item: {fileID: 11400000, guid: 22ca5289e25e59e89aa1a14a53fbfb52, type: 2}
+      amount: 1
+    - item: {fileID: 11400000, guid: 5f71f0eef72b53369c73c2639055271e, type: 2}
+      amount: 1
+    - item: {fileID: 11400000, guid: 905db290dbcc5942b793753f6c89d019, type: 2}
+      amount: 1
   column: 0
   row: 1
   onEventOpened:

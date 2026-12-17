@@ -1,0 +1,4 @@
+size,width,height,mode,repeats,strokes,bytes,draw_ms,switch_ms,save_ms,load_ms,roundtrip
+ExtraLarge,12288,8192,Pixel,5,30,1979224,16664.211,0.000,1837.070,1117.140,PASS
+ExtraLarge,12288,8192,Vector,5,30,1511,16722.111,0.000,1.355,16595.747,PASS
+ExtraLarge,12288,8192,Hybrid,5,30,1955938,18819.741,3801.192,2.014,5121.619,PASS

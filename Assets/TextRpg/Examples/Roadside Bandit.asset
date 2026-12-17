@@ -1,0 +1,93 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 177caed532934ace8c3531bda9259b30, type: 3}
+  m_Name: Roadside Bandit
+  m_EditorClassIdentifier: Assembly-CSharp::MapGame.TextRpg.RpgEvent
+  persistentId: 31b7d382e0be1bf47b31c6b4dee3e8c9
+  title: "\uAE38\uBAA9\uC744 \uC810\uAC70\uD55C \uB3C4\uC801"
+  illustrationBackground: {fileID: 21300000, guid: a51540089d8e72e42a4a3c464f5604bf, type: 3}
+  illustrationObject: {fileID: 0}
+  illustrationObjectX: 0.65
+  illustrationObjectY: 0.4
+  illustrationObjectSize: 0.65
+  narrative: "\uAE38\uC744 \uB9C9\uC740 \uB3C4\uC801\uC774 \uB0A1\uC740 \uAC80\uC744
+    \uBE7C\uB4E0\uB2E4. \uC218\uD480 \uB4A4\uC5D0 \uC228\uACA8 \uB454 \uBCF4\uAE09\uD488\uC774
+    \uBCF4\uC778\uB2E4.\n\n\uC0C1\uB300\uB294 \uC7AC\uBE60\uB974\uC9C0\uB9CC \uBC29\uC5B4\uB85C
+    \uACF5\uACA9\uC744 \uD758\uB9AC\uACE0 \uBE48\uD2C8\uC744 \uB9CC\uB4E4 \uC218
+    \uC788\uB2E4. \uCCB4\uB825\uACFC \uC9D1\uC911\uC744 \uC0B4\uD53C\uBA70 \uB2E4\uC74C
+    \uD589\uB3D9\uC744 \uACE0\uB974\uC790."
+  repeatable: 0
+  unsupportedItemNarrative: "{item}\uB85C \uC8FC\uBCC0\uC744 \uC0B4\uD3B4\uBCF4\uACE0
+    \uBC29\uBC95\uC744 \uC2DC\uD5D8\uD588\uC9C0\uB9CC \uB208\uC5D0 \uB744\uB294 \uBCC0\uD654\uB294
+    \uC5C6\uC5C8\uB2E4."
+  choices:
+  - label: "\uC870\uC0AC\uD55C\uB2E4"
+    description: 
+    useStatCheck: 0
+    checkStat: 0
+    minimumStat: 5
+    success:
+      narrative: "\uC120\uD0DD\uC758 \uACB0\uACFC\uB97C \uC791\uC131\uD558\uC138\uC694."
+      healthChange: 0
+      maxHealthChange: 0
+      stats: []
+      rewards: []
+    failure:
+      narrative: "\uC120\uD0DD\uC758 \uACB0\uACFC\uB97C \uC791\uC131\uD558\uC138\uC694."
+      healthChange: 0
+      maxHealthChange: 0
+      stats: []
+      rewards: []
+  - label: "\uC9C0\uB098\uAC04\uB2E4"
+    description: 
+    useStatCheck: 0
+    checkStat: 0
+    minimumStat: 5
+    success:
+      narrative: "\uC120\uD0DD\uC758 \uACB0\uACFC\uB97C \uC791\uC131\uD558\uC138\uC694."
+      healthChange: 0
+      maxHealthChange: 0
+      stats: []
+      rewards: []
+    failure:
+      narrative: "\uC120\uD0DD\uC758 \uACB0\uACFC\uB97C \uC791\uC131\uD558\uC138\uC694."
+      healthChange: 0
+      maxHealthChange: 0
+      stats: []
+      rewards: []
+  itemInteractions: []
+  combat:
+    rid: 7269502788715675648
+  references:
+    version: 2
+    RefIds:
+    - rid: 7269502788715675648
+      type: {class: CombatDefinition, ns: MapGame.TextRpg, asm: Assembly-CSharp}
+      data:
+        enemyName: "\uAE38\uBAA9\uC758 \uB3C4\uC801"
+        maxHealth: 60
+        attack: 12
+        defense: 4
+        agility: 5
+        focus: 3
+        victory:
+          narrative: "\uB3C4\uC801\uC744 \uC81C\uC555\uD558\uACE0 \uBCF4\uAE09\uD488\uC744
+            \uD68C\uC218\uD588\uB2E4. \uBBFC\uCCA9\uC774 1 \uC62C\uB790\uACE0 \uBC27\uC904
+            1\uAC1C\uB97C \uC5BB\uC5C8\uB2E4. \uCCB4\uB825 8\uC744 \uD68C\uBCF5\uD588\uB2E4."
+          healthChange: 8
+          maxHealthChange: 0
+          stats:
+          - stat: 1
+            amount: 1
+          rewards:
+          - item: {fileID: 11400000, guid: 5f71f0eef72b53369c73c2639055271e, type: 2}
+            amount: 1

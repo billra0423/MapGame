@@ -44,6 +44,12 @@
 ExportedObj/
 .consulo/
 *.csproj
+!Assets/TextRpg/Tests~/DomainChecks.csproj
+!Assets/MapStamps/Tests~/StampChecks.csproj
+Assets/TextRpg/Tests~/bin/
+Assets/TextRpg/Tests~/obj/
+Assets/MapStamps/Tests~/bin/
+Assets/MapStamps/Tests~/obj/
 *.unityproj
 *.sln
 *.slnx

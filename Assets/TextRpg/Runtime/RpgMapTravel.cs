@@ -21,7 +21,7 @@ namespace MapGame.TextRpg
         }
 
         public static bool InBounds(int column, int row)
-            => column >= 0 && column < RpgEventMap.Columns && row >= 1 && row <= RpgEventMap.Rows;
+            => RpgEventMap.InBounds(column, row);
 
         public bool IsNeighbour(int column, int row)
         {

@@ -12,6 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e910fd42ee0a4edf8c363c9af15e9339, type: 3}
   m_Name: Old Key
   m_EditorClassIdentifier: 
+  persistentId: 5f03bd9abcf44f6d993d72f4c526b5fd
   displayName: "낡은 열쇠"
-  description: "잠긴 상자를 열 수 있는 도구. 사용해도 사라지지 않는다."
+  description: "모서리가 닳은 작은 쇠열쇠. 오래 쥐고 있으면 손바닥에 차가운 자국이 남는다."
   icon: {fileID: 0}
+  tags:
+  - tag: "Unlock"
+    level: 1
+  - tag: "Metal"
+    level: 1

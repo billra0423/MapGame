@@ -1,0 +1,132 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 177caed532934ace8c3531bda9259b30, type: 3}
+  m_Name: Worn Milestone
+  m_EditorClassIdentifier: 
+  persistentId: 71919c0b7a3c50cca43d67ccb29e88a7
+  title: "\uAE00\uC528\uAC00 \uC9C0\uC6CC\uC9C4 \uC774\uC815\uD45C"
+  illustrationBackground: {fileID: 21300000, guid: ed428f9c95b0f2e43973b8b72ef33e7d, type: 3}
+  illustrationObject: {fileID: 0}
+  illustrationObjectX: 0.65
+  illustrationObjectY: 0.4
+  illustrationObjectSize: 0.65
+  narrative: "\uAC08\uB9BC\uAE38\uC758 \uB3CC \uC774\uC815\uD45C\uC5D0 \uBA3C\uC9C0\uC640
+    \uB9C8\uB978 \uD759\uC774 \uB450\uAECD\uAC8C \uC313\uC5EC \uC788\uB2E4. \uD76C\uBBF8\uD55C
+    \uD654\uC0B4\uD45C\uB294 \uB0A8\uC558\uC9C0\uB9CC \uBAA9\uC801\uC9C0 \uC774\uB984\uC740
+    \uAC00\uB824\uC838 \uC788\uB2E4."
+  repeatable: 0
+  unsupportedItemNarrative: "\uB3CC \uD45C\uBA74\uC744 \uC0B4\uC9DD \uAC74\uB4DC\uB838\uC9C0\uB9CC
+    \uB9C8\uB978 \uD759\uC774 \uB354 \uAE4A\uC740 \uD648\uC73C\uB85C \uB4E4\uC5B4\uAC14\uB2E4.
+    \uAE00\uC528\uB294 \uC5EC\uC804\uD788 \uD750\uB9AC\uB2E4."
+  choices:
+  - label: "\uC190\uB05D\uC73C\uB85C \uB0A8\uC740 \uD68D\uC744 \uB354\uB4EC\uB294\uB2E4"
+    description: 
+    useStatCheck: 1
+    checkStat: 2
+    minimumStat: 5
+    success:
+      narrative: "\uBC14\uC704 \uD45C\uBA74\uC758 \uAE4A\uC740 \uD68D\uC744 \uB530\uB77C
+        \uAE38 \uC774\uB984\uC744 \uC54C\uC544\uB0C8\uB2E4."
+      healthChange: 0
+      maxHealthChange: 0
+      stats:
+      - stat: 2
+        amount: 1
+      rewards: []
+    failure:
+      narrative: "\uBD80\uC11C\uC9C4 \uB3CC\uAC00\uB8E8\uC5D0 \uC190\uC774 \uBCA0\uC600\uB2E4."
+      healthChange: -3
+      maxHealthChange: 0
+      stats: []
+      rewards: []
+  - label: "\uC8FC\uBCC0 \uBC1C\uC790\uAD6D\uC774 \uB9CE\uC740 \uAE38\uC744 \uD655\uC778\uD55C\uB2E4"
+    description: 
+    useStatCheck: 0
+    checkStat: 0
+    minimumStat: 5
+    success:
+      narrative: "\uC0AC\uB78C\uC774 \uC790\uC8FC \uC9C0\uB098\uB294 \uBC29\uD5A5\uC744
+        \uCC3E\uC558\uB2E4."
+      healthChange: 0
+      maxHealthChange: 0
+      stats:
+      - stat: 1
+        amount: 1
+      rewards: []
+    failure:
+      narrative: "\uD589\uB3D9\uC744 \uB9C8\uCCE4\uB2E4."
+      healthChange: 0
+      maxHealthChange: 0
+      stats: []
+      rewards: []
+  itemInteractions:
+  - item: {fileID: 0}
+    requiredTag: Water
+    minimumLevel: 1
+    amount: 1
+    consume: 1
+    title: "\uB2E4\uC2DC \uBCF4\uC774\uB294 \uAE38 \uC774\uB984"
+    narrative: "\uB3CC \uC704\uC758 \uD759\uC774 \uD758\uB7EC\uB0B4\uB9AC\uACE0 \uAE00\uC528\uAC00
+      \uB610\uB837\uD574\uC84C\uB2E4. \uC774\uC815\uD45C \uB4A4\uD3B8\uC758 \uD648\uC5D0
+      \uC791\uC740 \uAFB8\uB7EC\uBBF8\uAC00 \uB07C\uC5B4 \uC788\uB2E4."
+    insufficientLevelNarrative: "\uC7A0\uAE50 \uBCC0\uD654\uAC00 \uC0DD\uACBC\uC9C0\uB9CC
+      \uC0C1\uD669\uC744 \uBC14\uAFC0 \uB9CC\uD07C \uC624\uB798 \uC774\uC5B4\uC9C0\uC9C0\uB294
+      \uC54A\uC558\uB2E4."
+    insufficientAmountNarrative: "\uC190\uB304 \uBD80\uBD84\uB9CC \uC870\uAE08 \uB2EC\uB77C\uC84C\uB2E4.
+      \uB0A8\uC740 \uBD80\uBD84\uC740 \uADF8\uB300\uB85C\uC5EC\uC11C \uC2DC\uB3C4\uB97C
+      \uB9C8\uBB34\uB9AC\uD588\uB2E4."
+    alreadyUsedNarrative: "\uC774 \uBC29\uBC95\uC73C\uB85C \uBC14\uAFBC \uBD80\uBD84\uC740
+      \uADF8\uB300\uB85C\uB2E4. \uD55C \uBC88 \uB354 \uC190\uB300\uB3C4 \uC0C8\uB85C\uC6B4
+      \uBCC0\uD654\uB294 \uC0DD\uAE30\uC9C0 \uC54A\uB294\uB2E4."
+    choices:
+    - label: "\uC774\uC815\uD45C \uB4A4 \uAFB8\uB7EC\uBBF8\uB97C \uD655\uC778\uD55C\uB2E4"
+      description: 
+      useStatCheck: 0
+      checkStat: 0
+      minimumStat: 5
+      success:
+        narrative: "\uAE38\uC190\uC774 \uB0A8\uAE34 \uBD80\uC2EF\uB3CC\uACFC \uBC27\uC904\uC744
+          \uCC59\uACBC\uB2E4."
+        healthChange: 0
+        maxHealthChange: 0
+        stats: []
+        rewards:
+        - item: {fileID: 11400000, guid: 8a8c3abade1f5cc293b2d5f53ef5c834, type: 2}
+          amount: 2
+        - item: {fileID: 11400000, guid: 5f71f0eef72b53369c73c2639055271e, type: 2}
+          amount: 1
+      failure:
+        narrative: "\uD589\uB3D9\uC744 \uB9C8\uCCE4\uB2E4."
+        healthChange: 0
+        maxHealthChange: 0
+        stats: []
+        rewards: []
+    - label: "\uC8FC\uBCC0 \uAE38\uC744 \uC790\uC138\uD788 \uAE30\uB85D\uD55C\uB2E4"
+      description: 
+      useStatCheck: 0
+      checkStat: 0
+      minimumStat: 5
+      success:
+        narrative: "\uB3CC\uC544\uAC08 \uB54C \uC4F8 \uC218 \uC788\uB294 \uAE38\uC744
+          \uC815\uB9AC\uD558\uACE0 \uC7A0\uAE50 \uC26C\uC5C8\uB2E4."
+        healthChange: 6
+        maxHealthChange: 0
+        stats:
+        - stat: 2
+          amount: 1
+        rewards: []
+      failure:
+        narrative: "\uD589\uB3D9\uC744 \uB9C8\uCCE4\uB2E4."
+        healthChange: 0
+        maxHealthChange: 0
+        stats: []
+        rewards: []

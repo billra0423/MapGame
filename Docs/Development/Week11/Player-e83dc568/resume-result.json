@@ -1,0 +1,10 @@
+{
+    "stage": "resume",
+    "detail": "Windows player route, saved state and completion checks passed.",
+    "utc": "2026-11-19T19:34:46.2767755Z",
+    "passed": true,
+    "health": 90,
+    "completedCells": 6,
+    "expeditionComplete": true,
+    "acknowledged": true
+}

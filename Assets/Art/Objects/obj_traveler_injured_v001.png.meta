@@ -1,0 +1,611 @@
+fileFormatVersion: 2
+guid: 0f2c8087b68978d44ae3d1c6660d2e2b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5201519584793875818
+    second: obj_traveler_injured_v001_0
+  - first:
+      213: 3250642548659410632
+    second: obj_traveler_injured_v001_1
+  - first:
+      213: -991793143880278307
+    second: obj_traveler_injured_v001_2
+  - first:
+      213: 7309945602643203464
+    second: obj_traveler_injured_v001_3
+  - first:
+      213: 5670376602706925758
+    second: obj_traveler_injured_v001_4
+  - first:
+      213: -5226691865903884446
+    second: obj_traveler_injured_v001_5
+  - first:
+      213: -133519671037145377
+    second: obj_traveler_injured_v001_6
+  - first:
+      213: -2791266817203049717
+    second: obj_traveler_injured_v001_7
+  - first:
+      213: 2330881707581030484
+    second: obj_traveler_injured_v001_8
+  - first:
+      213: 718837708394506891
+    second: obj_traveler_injured_v001_9
+  - first:
+      213: 3278360320264066301
+    second: obj_traveler_injured_v001_10
+  - first:
+      213: 3260563368975957114
+    second: obj_traveler_injured_v001_11
+  - first:
+      213: 7272613868994638584
+    second: obj_traveler_injured_v001_12
+  - first:
+      213: -8093558789574885840
+    second: obj_traveler_injured_v001_13
+  - first:
+      213: -258687418841547686
+    second: obj_traveler_injured_v001_14
+  - first:
+      213: 4393299469917944506
+    second: obj_traveler_injured_v001_15
+  - first:
+      213: -6719980473251381328
+    second: obj_traveler_injured_v001_16
+  - first:
+      213: 4126640899937008774
+    second: obj_traveler_injured_v001_17
+  - first:
+      213: 5281940933811535540
+    second: obj_traveler_injured_v001_18
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: obj_traveler_injured_v001_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 23
+        width: 1517
+        height: 982
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6550e7e0828f2840800000000000000
+      internalID: 5201519584793875818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: obj_traveler_injured_v001_1
+      rect:
+        serializedVersion: 2
+        x: 722
+        y: 921
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c65d94ec2a9c1d20800000000000000
+      internalID: 3250642548659410632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: obj_traveler_injured_v001_2
+      rect:
+        serializedVersion: 2
+        x: 726
+        y: 900
+        width: 7
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dde1950f3617c32f0800000000000000
+      internalID: -991793143880278307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: obj_traveler_injured_v001_3
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 893
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8851afcbbc4227560800000000000000
+      internalID: 7309945602643203464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: obj_traveler_injured_v001_4
+      rect:
+        serializedVersion: 2
+        x: 630
+        y: 879
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb8580b2a7931be40800000000000000
+      internalID: 5670376602706925758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: obj_traveler_injured_v001_5
+      rect:
+        serializedVersion: 2
+        x: 846
+        y: 174
+        width: 17
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 267106ea07f0777b0800000000000000
+      internalID: -5226691865903884446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: obj_traveler_injured_v001_6
+      rect:
+        serializedVersion: 2
+        x: 854
+        y: 143
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fdecd4d0194a52ef0800000000000000
+      internalID: -133519671037145377
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: obj_traveler_injured_v001_7
+      rect:
+        serializedVersion: 2
+        x: 1136
+        y: 155
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0be6475e9d6349d0800000000000000
+      internalID: -2791266817203049717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: obj_traveler_injured_v001_8
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 143
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 450c2d14094f85020800000000000000
+      internalID: 2330881707581030484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: obj_traveler_injured_v001_9
+      rect:
+        serializedVersion: 2
+        x: 915
+        y: 139
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8aa2045613d9f900800000000000000
+      internalID: 718837708394506891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: obj_traveler_injured_v001_10
+      rect:
+        serializedVersion: 2
+        x: 784
+        y: 129
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df4531f77531f7d20800000000000000
+      internalID: 3278360320264066301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: obj_traveler_injured_v001_11
+      rect:
+        serializedVersion: 2
+        x: 790
+        y: 127
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7c767fdb19df3d20800000000000000
+      internalID: 3260563368975957114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: obj_traveler_injured_v001_12
+      rect:
+        serializedVersion: 2
+        x: 886
+        y: 110
+        width: 47
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f2310a28c38de460800000000000000
+      internalID: 7272613868994638584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: obj_traveler_injured_v001_13
+      rect:
+        serializedVersion: 2
+        x: 550
+        y: 57
+        width: 25
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03ef5a29927edaf80800000000000000
+      internalID: -8093558789574885840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: obj_traveler_injured_v001_14
+      rect:
+        serializedVersion: 2
+        x: 942
+        y: 77
+        width: 21
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5c3614c925f86cf0800000000000000
+      internalID: -258687418841547686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: obj_traveler_injured_v001_15
+      rect:
+        serializedVersion: 2
+        x: 1086
+        y: 89
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abafe58579228fc30800000000000000
+      internalID: 4393299469917944506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: obj_traveler_injured_v001_16
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 73
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bf3a421d55ddb2a0800000000000000
+      internalID: -6719980473251381328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: obj_traveler_injured_v001_17
+      rect:
+        serializedVersion: 2
+        x: 798
+        y: 73
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68cf75cd806c44930800000000000000
+      internalID: 4126640899937008774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: obj_traveler_injured_v001_18
+      rect:
+        serializedVersion: 2
+        x: 986
+        y: 63
+        width: 25
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4be7e6c5b493d4940800000000000000
+      internalID: 5281940933811535540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      obj_traveler_injured_v001_0: 5201519584793875818
+      obj_traveler_injured_v001_1: 3250642548659410632
+      obj_traveler_injured_v001_10: 3278360320264066301
+      obj_traveler_injured_v001_11: 3260563368975957114
+      obj_traveler_injured_v001_12: 7272613868994638584
+      obj_traveler_injured_v001_13: -8093558789574885840
+      obj_traveler_injured_v001_14: -258687418841547686
+      obj_traveler_injured_v001_15: 4393299469917944506
+      obj_traveler_injured_v001_16: -6719980473251381328
+      obj_traveler_injured_v001_17: 4126640899937008774
+      obj_traveler_injured_v001_18: 5281940933811535540
+      obj_traveler_injured_v001_2: -991793143880278307
+      obj_traveler_injured_v001_3: 7309945602643203464
+      obj_traveler_injured_v001_4: 5670376602706925758
+      obj_traveler_injured_v001_5: -5226691865903884446
+      obj_traveler_injured_v001_6: -133519671037145377
+      obj_traveler_injured_v001_7: -2791266817203049717
+      obj_traveler_injured_v001_8: 2330881707581030484
+      obj_traveler_injured_v001_9: 718837708394506891
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
